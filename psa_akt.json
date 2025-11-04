@@ -1,0 +1,16 @@
+{
+	"akt_number": 1,
+	"date": "",
+	"recipient_name": "",
+	"recipient_INN": 502203063564,
+	"deliverer_name": "AAA",
+	"deliverer_INN": 502203063566,
+	"deliverer_bank": "",
+	"deliverer_IND": "",
+	"car": "",
+	"base": "договор",
+	"items": [
+	{"name":"", "OKPO_code": "", "weight_brutto": 1, "clogging": 5, "weight_netto": 4, "price": 43, "summa": 55 }, 
+	{"name":"", "OKPO_code": "", "weight_brutto": 1, "clogging": 5, "weight_netto": 4, "price": 43, "summa": 55 }
+	]
+}

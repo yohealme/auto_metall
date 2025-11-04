@@ -1,0 +1,25 @@
+{
+  "sort_items": [
+    {
+      "date_sort": "21.10.2024",
+      "akt_psa": 123,
+      "date_psa": "20.10.2024",
+      "org_name": "ООО Завод Металлург",
+      "site_manager": "Иванов Иван Иванович",
+      "worker": "Петров Петр Петрович",
+      "waste_metal": "Лом черных металлов",
+      "weight_waste_metal": 100.5,
+      "new_metal": [
+        {
+          "name_metal": "Сталь 3А",
+          "weight_metall": 80.0
+        },
+        {
+          "name_metal": "Чугун",
+          "weight_metall": 15.0
+        }
+      ]
+    }
+  ]
+}
+

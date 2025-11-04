@@ -1,0 +1,44 @@
+{
+	"sort_items": [
+		{
+			"date_sort": "10.01.2024",
+			"akt_psa": 2,
+			"date_psa": "",
+			"org_name": "",
+			"site_manager": "",
+			"worker": "",
+			"waste_metal": "",
+			"weight_waste_metal": 10,
+			"new_metal": [
+				{
+					"name_metal": "",
+					"weight_metall": 5
+				},
+				{
+					"name_metal": "",
+					"weight_metall": 5
+				}
+			]
+		},
+		{
+			"date_sort": "10.01.2024",
+			"akt_psa": 3,
+			"date_psa": "",
+			"org_name": "",
+			"site_manager": "",
+			"worker": "",
+			"waste_metal": "",
+			"weight_waste_metal": 10,
+			"new_metal": [
+				{
+					"name_metal": "",
+					"weight_metall": 5
+				},
+				{
+					"name_metal": "",
+					"weight_metall": 5
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,50 @@
+{
+	"sort_items": [
+		{
+			"akt_sort": 1,
+			"date_sort": "21.10.2024",
+			"akt_psa": 123,
+			"date_psa": "20.10.2024",
+			"org_name": "ООО Завод Металлург",
+			"site_manager": "Иванов Иван Иванович",
+			"worker": "Петров Петр Петрович",
+			"waste_metal": "Лом черных металлов",
+			"weight_waste_metal": 1010.5,
+			"new_metal": [
+				{
+					"name_metal": "Сталь 3А",
+					"weight_metall": 80.0
+				},
+				{
+					"name_metal": "Чугун",
+					"weight_metall": 15.0
+				}
+			],
+			"weight_garbage": 915.5,
+			"garbage": "мусор"
+		},
+		{
+			"akt_sort": 2,
+			"date_sort": "21.10.2024",
+			"akt_psa": 1232,
+			"date_psa": "20.10.2024",
+			"org_name": "ООО Завод жби",
+			"site_manager": "Иванов Иван Иванович",
+			"worker": "Петров Петр Петрович",
+			"waste_metal": "Лом черных металлов",
+			"weight_waste_metal": 1010.5,
+			"new_metal": [
+				{
+					"name_metal": "Сталь 3А",
+					"weight_metall": 800.0
+				},
+				{
+					"name_metal": "Чугун",
+					"weight_metall": 15.0
+				}
+			],
+			"weight_garbage": 195.5,
+			"garbage": "мусор"
+		}
+	]
+}

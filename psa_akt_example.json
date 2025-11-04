@@ -1,0 +1,60 @@
+{
+  "akt_number": 123,
+  "date": "21.10.2024",
+  "recipient_name": "ООО Металлург",
+  "recipient_INN": 502203063564,
+  "deliverer_name": "ИП Иванов",
+  "deliverer_INN": 502203063566,
+  "deliverer_bank": "Сбербанк",
+  "deliverer_IND": "123456",
+  "car": "КАМАЗ А777АА",
+  "base": "договор №15/2024",
+  "items": [
+    {
+      "name": "Лом черных металлов 3А",
+      "OKPO_code": "24101",
+      "weight_brutto": 150.5,
+      "clogging": 8.2,
+      "weight_netto": 142.3,
+      "price": 18500,
+      "summa": 2632550
+    },
+    {
+      "name": "Лом черных металлов 5А",
+      "OKPO_code": "24102",
+      "weight_brutto": 200.0,
+      "clogging": 12.5,
+      "weight_netto": 187.5,
+      "price": 19000,
+      "summa": 3562500
+    },
+    {
+      "name": "Лом стальной негабаритный",
+      "OKPO_code": "24103",
+      "weight_brutto": 95.8,
+      "clogging": 3.8,
+      "weight_netto": 92.0,
+      "price": 17500,
+      "summa": 1610000
+    },
+    {
+      "name": "Стружка стальная",
+      "OKPO_code": "24104",
+      "weight_brutto": 50.0,
+      "clogging": 5.0,
+      "weight_netto": 45.0,
+      "price": 12000,
+      "summa": 540000
+    },
+    {
+      "name": "Чугунный лом",
+      "OKPO_code": "24105",
+      "weight_brutto": 120.0,
+      "clogging": 7.0,
+      "weight_netto": 113.0,
+      "price": 16000,
+      "summa": 1808000
+    }
+  ]
+}
+

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUTO-METALL - Управление документами</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body data-document-service-url="{{ document_service_url }}" data-data-service-url="{{ data_service_url }}">
+    <!-- Header -->
+    <header class="header">
+        <div class="container-fluid">
+            <h1>🏭 AUTO-METALL</h1>
+            <p>Система управления документами и данными металлолома</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container-fluid" style="max-width: 1800px; margin: 0 auto;">
+        <!-- Контейнер для уведомлений -->
+        <div id="alertContainer"></div>
+
+        <!-- Навигация с вкладками -->
+        <ul class="nav nav-tabs" id="mainTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="psa-tab" data-bs-toggle="tab" data-bs-target="#psa" 
+                        type="button" role="tab" aria-controls="psa" aria-selected="true">
+                    Приемосдаточный акт
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="sort-tab" data-bs-toggle="tab" data-bs-target="#sort" 
+                        type="button" role="tab" aria-controls="sort" aria-selected="false">
+                    Акт сортировки
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="edit-sort-tab" data-bs-toggle="tab" data-bs-target="#edit-sort" 
+                        type="button" role="tab" aria-controls="edit-sort" aria-selected="false">
+                    Редактирование актов
+                </button>
+            </li>
+        </ul>
+
+        <!-- Содержимое вкладок -->
+        <div class="tab-content" id="mainTabsContent">
+            <!-- Вкладка: Приемосдаточный акт -->
+            <div class="tab-pane fade show active" id="psa" role="tabpanel" aria-labelledby="psa-tab">
+                <form id="psaForm">
+                    <!-- Основная информация -->
+                    <div class="card">
+                        <div class="card-header">
+                            Основная информация
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label for="aktNumber" class="form-label">Номер акта <span class="text-danger">*</span></label>
+                                    <input type="number" class="form-control" id="aktNumber" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="date" class="form-label">Дата акта</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="date" placeholder="ДД.ММ.ГГГГ">
+                                        <button class="btn btn-outline-primary" type="button" onclick="setCurrentDate()">
+                                            Сегодня
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="car" class="form-label">Автомобиль</label>
+                                    <input type="text" class="form-control" id="car" placeholder="Номер автомобиля">
+                                </div>
+                            </div>
+                            <div class="row g-3 mt-2">
+                                <div class="col-md-12">
+                                    <label for="base" class="form-label">Основание</label>
+                                    <input type="text" class="form-control" id="base" value="договор">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Получатель -->
+                    <div class="card">
+                        <div class="card-header">
+                            Получатель
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-8">
+                                    <label for="recipientName" class="form-label">Наименование организации</label>
+                                    <input type="text" class="form-control" id="recipientName" value="ИП &quot;Пучков А.В&quot;">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="recipientINN" class="form-label">ИНН <span class="text-danger">*</span></label>
+                                    <input type="number" class="form-control" id="recipientINN" value="502203063564" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Поставщик -->
+                    <div class="card">
+                        <div class="card-header">
+                            Поставщик
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-8">
+                                    <label for="delivererName" class="form-label">Наименование организации</label>
+                                    <input type="text" class="form-control" id="delivererName" placeholder="ООО «Название»">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="delivererINN" class="form-label">ИНН <span class="text-danger">*</span></label>
+                                    <input type="number" class="form-control" id="delivererINN" placeholder="1234567890" required>
+                                </div>
+                            </div>
+                            <div class="row g-3 mt-2">
+                                <div class="col-md-8">
+                                    <label for="delivererBank" class="form-label">Банк</label>
+                                    <input type="text" class="form-control" id="delivererBank" placeholder="Название банка">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="delivererIND" class="form-label">Документ удостоверяющий личность</label>
+                                    <input type="text" class="form-control" id="delivererIND" placeholder="Паспорт">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Товары -->
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <span>Товары</span>
+                            <button type="button" class="btn btn-primary btn-sm" id="addItemBtn">
+                                + Добавить товар
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="items-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Наименование</th>
+                                            <th>Код ОКПО</th>
+                                            <th>Вес брутто (тн)</th>
+                                            <th>Засор (тн)</th>
+                                            <th>Вес нетто (тн)</th>
+                                            <th>Цена (₽)</th>
+                                            <th>Сумма (₽)</th>
+                                            <th width="60"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="itemsTableBody">
+                                        <!-- Строки товаров генерируются динамически -->
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Итоги -->
+                            <div class="total-section">
+                                <div class="total-row">
+                                    <span>Итого вес нетто:</span>
+                                    <strong><span id="totalNetto">0.00</span> тн</strong>
+                                </div>
+                                <div class="total-row main">
+                                    <span>Итого сумма:</span>
+                                    <strong><span id="totalSumma">0.00</span> ₽</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Кнопки действий -->
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-success btn-lg" id="generateBtn">
+                            <span id="loadingSpinner" class="spinner-border spinner-border-sm me-2 d-none" role="status"></span>
+                            Сгенерировать документ
+                        </button>
+                        <button type="button" class="btn btn-outline-primary btn-lg" onclick="clearForm()">
+                            Очистить форму
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Вкладка: Акт сортировки -->
+            <div class="tab-pane fade" id="sort" role="tabpanel" aria-labelledby="sort-tab">
+                <!-- Панель управления -->
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="row g-3 align-items-end">
+                            <div class="col-md-4">
+                                <label for="sortDate" class="form-label">Дата до которой загрузить записи</label>
+                                <input type="date" class="form-control" id="sortDate">
+                            </div>
+                            <div class="col-md-3">
+                                <button type="button" class="btn btn-primary" onclick="loadUnprocessedRecords()">
+                                    Загрузить записи
+                                </button>
+                            </div>
+                            <div class="col-md-5 text-end">
+                                <button type="button" class="btn btn-success btn-lg" onclick="generateSortDocuments()" id="generateSortBtn">
+                                    <span id="sortLoadingSpinner" class="spinner-border spinner-border-sm me-2 d-none" role="status"></span>
+                                    Сгенерировать документы
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Двухколоночный layout -->
+                <div class="row">
+                    <!-- Левая колонка: Непереработанные записи -->
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong>Непереработанные записи</strong>
+                                <span id="unprocessedCount" class="badge bg-secondary ms-2">0</span>
+                            </div>
+                            <div class="card-body sort-zone-left" id="unprocessedZone">
+                                <div class="text-center text-muted p-4">
+                                    <p>Выберите дату и нажмите "Загрузить записи"</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка: Акты сортировки -->
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong>Акты сортировки</strong>
+                                <span id="sortActsCount" class="badge bg-primary ms-2">0</span>
+                            </div>
+                            <div class="card-body sort-zone-right" id="sortActsZone">
+                                <div class="text-center text-muted p-4">
+                                    <p>Перетащите записи сюда для создания актов сортировки</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вкладка: Редактирование актов сортировки -->
+            <div class="tab-pane fade" id="edit-sort" role="tabpanel" aria-labelledby="edit-sort-tab">
+                <!-- Панель управления -->
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="row g-3 align-items-end">
+                            <div class="col-md-3">
+                                <label for="editStartDate" class="form-label">Дата начала периода</label>
+                                <input type="date" class="form-control" id="editStartDate">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="editEndDate" class="form-label">Дата конца периода</label>
+                                <input type="date" class="form-control" id="editEndDate">
+                            </div>
+                            <div class="col-md-2">
+                                <button type="button" class="btn btn-primary" onclick="loadSortCards()">
+                                    Загрузить карточки
+                                </button>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <button type="button" class="btn btn-success btn-lg" onclick="saveEditedCards()" id="saveEditedBtn">
+                                    <span id="editLoadingSpinner" class="spinner-border spinner-border-sm me-2 d-none" role="status"></span>
+                                    Сохранить изменения
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Двухколоночный layout -->
+                <div class="row">
+                    <!-- Левая колонка: Готовые карточки актов -->
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong>Готовые акты сортировки</strong>
+                                <span id="cardsCount" class="badge bg-secondary ms-2">0</span>
+                            </div>
+                            <div class="card-body sort-zone-left" id="sortCardsZone">
+                                <div class="text-center text-muted p-4">
+                                    <p>Выберите период и нажмите "Загрузить карточки"</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка: Редактируемые карточки -->
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong>Редактирование</strong>
+                                <span id="editCardsCount" class="badge bg-primary ms-2">0</span>
+                            </div>
+                            <div class="card-body sort-zone-right" id="editCardsZone">
+                                <div class="text-center text-muted p-4">
+                                    <p>Перетащите карточки сюда для редактирования</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-muted mt-5 mb-3">
+        <small>AUTO-METALL Web Interface v1.0.0 © 2025</small>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/sort.js"></script>
+    <script src="/static/js/edit-sort.js"></script>
+</body>
+</html>
+
